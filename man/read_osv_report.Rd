@@ -7,7 +7,7 @@
 read_osv_report(x)
 }
 \arguments{
-\item{x}{Path to a CSV file, an object of class \code{osv_report}, or a data frame.}
+\item{x}{Path to a CSV file, an object of class `osv_report`, or a data frame.}
 }
 \value{
 A data frame of issues with standardized columns.

@@ -241,7 +241,7 @@ run_openstudyapp <- function(report = NULL, study_path = NULL, ...) {
     })
 
     shiny::observeEvent(input$report_file, {
-      req(input$report_file)
+      shiny::req(input$report_file)
       tryCatch({
         df <- utils::read.csv(input$report_file$datapath, stringsAsFactors = FALSE)
         if (nrow(df) == 0) stop("Empty file")
@@ -253,7 +253,7 @@ run_openstudyapp <- function(report = NULL, study_path = NULL, ...) {
     })
 
     shiny::observeEvent(input$report_file2, {
-      req(input$report_file2)
+      shiny::req(input$report_file2)
       tryCatch({
         df <- utils::read.csv(input$report_file2$datapath, stringsAsFactors = FALSE)
         if (nrow(df) == 0) stop("Empty file")
@@ -443,7 +443,7 @@ run_openstudyapp <- function(report = NULL, study_path = NULL, ...) {
       row <- data[idx, , drop = FALSE]
       items <- lapply(names(row), function(nm) {
         val <- row[[nm]]
-        if (is.na(val) || identical(val, "")) val <- shiny::tags$em("—")
+        if (is.na(val) || identical(val, "")) val <- shiny::tags$em("--")
         shiny::tags$div(class = "row mb-2",
                         shiny::tags$div(class = "col-sm-3 fw-bold text-muted", nm),
                         shiny::tags$div(class = "col-sm-9", as.character(val)))
@@ -453,7 +453,7 @@ run_openstudyapp <- function(report = NULL, study_path = NULL, ...) {
       integ <- shiny::tags$div(class = "mt-3 small")
       if (requireNamespace("definecore", quietly = TRUE)) {
         integ <- shiny::tagList(integ,
-          shiny::tags$p(class = "text-success", "definecore is installed — metadata cross-checks available."))
+          shiny::tags$p(class = "text-success", "definecore is installed -- metadata cross-checks available."))
         # Example hook (adjust if real API differs)
         if (exists("get_define_info", where = asNamespace("definecore"), inherits = FALSE)) {
           integ <- shiny::tagList(integ, shiny::tags$p("definecore::get_define_info hook available."))
@@ -463,7 +463,7 @@ run_openstudyapp <- function(report = NULL, study_path = NULL, ...) {
       }
       if (requireNamespace("clintrace", quietly = TRUE)) {
         integ <- shiny::tagList(integ,
-          shiny::tags$p(class = "text-success", "clintrace is installed — traceability linking available."))
+          shiny::tags$p(class = "text-success", "clintrace is installed -- traceability linking available."))
       } else {
         integ <- shiny::tagList(integ, shiny::tags$p(class = "text-muted", "clintrace not installed."))
       }

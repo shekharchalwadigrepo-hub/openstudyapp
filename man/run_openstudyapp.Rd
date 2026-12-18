@@ -7,11 +7,11 @@
 run_openstudyapp(report = NULL, study_path = NULL, ...)
 }
 \arguments{
-\item{report}{Optional. A path to a CSV report, an \code{osv_report} object, or a data frame of issues.}
+\item{report}{Optional. A path to a CSV report, an `osv_report` object, or a data frame of issues.}
 
 \item{study_path}{Optional path to the original study folder for source-row lookup.}
 
-\item{...}{Additional arguments passed to \code{shiny::shinyApp()}.}
+\item{...}{Additional arguments passed to `shiny::shinyApp()`.}
 }
 \value{
 A Shiny app object.

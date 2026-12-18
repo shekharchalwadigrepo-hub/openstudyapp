@@ -21,10 +21,8 @@ Imports:
     shiny,
     bslib,
     DT,
-    dplyr,
     utils,
-    tools,
-    htmltools
+    tools
 Suggests:
     openstudyval,
     definecore,
@@ -38,8 +36,7 @@ Suggests:
     covr
 URL: https://github.com/shekharchalwadigrepo-hub/openstudyapp
 BugReports: https://github.com/shekharchalwadigrepo-hub/openstudyapp/issues
-RoxygenNote: 7.3.2
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 NeedsCompilation: no
-LazyData: true
+Config/roxygen2/version: 8.1.2
