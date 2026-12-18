@@ -55,7 +55,7 @@ run_openstudyapp(report, study_path = study_path)
    - **Download CSV**
    - **Download Excel** (requires the `writexl` package)
    - **Export HTML Report**
-10. Soft integration notes for `definecore` and `clintrace` appear in the detail panel when those packages are installed.
+10. Soft integration notes for `definecore` appear in the detail panel when those packages are installed.
 
 ### Programmatic helpers
 

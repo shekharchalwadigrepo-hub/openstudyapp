@@ -12,7 +12,7 @@ Interactive explorer for validation reports produced by the [openstudyval](https
 - Multi-report comparison with visual diff highlighting
 - Dark / light theme switcher
 - Export current view as HTML report
-- Soft integration hooks for `definecore` and `clintrace`
+- Soft integration hooks for `definecore`
 - Severity / domain filters + presets
 - Column chooser
 - Optional source-row lookup

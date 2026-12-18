@@ -201,7 +201,7 @@ run_openstudyapp <- function(report = NULL, study_path = NULL, ...) {
                  shiny::downloadButton("download_html", "Export HTML Report", class = "btn-sm")),
       shiny::br(),
       shiny::tags$div(class = "text-muted small",
-                      "Companion to openstudyval. Hooks for definecore / clintrace when installed.")
+                      "Companion to openstudyval. Soft hooks for definecore when installed.")
     ),
     shiny::div(
       class = "container-fluid",
@@ -461,12 +461,7 @@ run_openstudyapp <- function(report = NULL, study_path = NULL, ...) {
       } else {
         integ <- shiny::tagList(integ, shiny::tags$p(class = "text-muted", "definecore not installed."))
       }
-      if (requireNamespace("clintrace", quietly = TRUE)) {
-        integ <- shiny::tagList(integ,
-          shiny::tags$p(class = "text-success", "clintrace is installed -- traceability linking available."))
-      } else {
-        integ <- shiny::tagList(integ, shiny::tags$p(class = "text-muted", "clintrace not installed."))
-      }
+      
 
       source_ui <- NULL
       sp <- study_dir()

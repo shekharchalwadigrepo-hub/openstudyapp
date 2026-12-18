@@ -12,7 +12,7 @@ Initial CRAN release.
 - Export of the current filtered view to CSV, Excel, or a self-contained
   HTML report.
 - Optional source-row lookup when a study folder path is supplied.
-- Soft integration notes when the `definecore` or `clintrace` packages
+- Soft integration notes when the `definecore` packages
   are installed.
 - Column chooser, severity/domain filters, and quick filter presets.
 - Deployment helpers (`deploy_openstudyapp()`, sample Dockerfile, and
