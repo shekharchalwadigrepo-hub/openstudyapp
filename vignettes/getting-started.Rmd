@@ -1,0 +1,88 @@
+---
+title: "Getting started with openstudyapp"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started with openstudyapp}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+# Getting started with openstudyapp
+
+Author: Shekhar Eranna Chalwadi  
+GitHub: shekharchalwadigrepo-hub/openstudyapp
+
+`openstudyapp` is a companion Shiny explorer for validation reports produced by the `openstudyval` package.
+
+## End-to-end example
+
+This single workflow demonstrates the main capabilities of the package.
+
+```{r eval=FALSE}
+library(openstudyval)
+library(openstudyapp)
+
+# 1. Run validation on a study folder
+study_path <- example_study("sdtm")
+report <- validate_submission(study_path, standard = "SDTM")
+
+# 2. Optionally write the report to CSV (useful for later upload)
+write_validation_report(report, "validation-report.csv")
+
+# 3. Launch the explorer with the report object and source-row lookup
+run_openstudyapp(report, study_path = study_path)
+```
+
+### Inside the app (once it opens)
+
+1. **Summary cards** show counts by severity (Reject / Error / Warning / Note).
+2. Use the **Severity** and **Domain** filters, or click the quick presets  
+   (“Reject + Error” or “All Severities”).
+3. Type in the **Search** box to filter by rule ID, message, or variable.
+4. Use the **Columns to show** checkboxes to control the table.
+5. Select a row in the primary table to see full details in the bottom panel.  
+   If `study_path` was supplied, the matching source data row appears when available.
+6. **Save View (persistent)** — enter a name and click the button.  
+   The view is stored on disk and can be reloaded later (even after restarting R).
+7. Upload a second CSV via **Upload second report** to enable side-by-side comparison.  
+   Rows unique to the second report are highlighted.
+8. Toggle **Dark / Light** theme.
+9. Export the current filtered view:
+   - **Download CSV**
+   - **Download Excel** (requires the `writexl` package)
+   - **Export HTML Report**
+10. Soft integration notes for `definecore` and `clintrace` appear in the detail panel when those packages are installed.
+
+### Programmatic helpers
+
+```{r}
+library(openstudyapp)
+
+# Bundled example data
+head(example_issues())
+
+# Read a CSV or osv_report object
+# issues <- read_osv_report("validation-report.csv")
+# issues <- read_osv_report(report)
+```
+
+### Deployment
+
+```{r eval=FALSE}
+deploy_openstudyapp()
+```
+
+A sample `Dockerfile` is included under `inst/docker/` and an example `app.R` is in `inst/extdata/`.
+
+---
+
+For a minimal start without any external files, simply run:
+
+```{r eval=FALSE}
+run_openstudyapp()
+# then click "Load Example Report"
+```

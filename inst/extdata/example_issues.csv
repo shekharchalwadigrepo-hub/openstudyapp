@@ -1,0 +1,11 @@
+rule_id,severity,domain,variable,count,message,record
+TRC1734,Reject,DM,,1,Study ID in define.xml does not match dataset,1
+SDTM010,Error,AE,AESTDTC,12,Date does not conform to ISO 8601,45
+SDTM010,Error,AE,AEENDTC,3,Date does not conform to ISO 8601,67
+SDTM024,Warning,DM,SEX,2,Value not in controlled terminology,8
+ADAM001,Note,ADSL,AGE,1,Age is outside typical range for the indication,3
+XPT001,Error,EX,,1,Variable name exceeds 8 characters,NA
+SDTM100,Warning,LB,LBORRES,4,Numeric result stored as character,22
+TRC1735,Reject,,TS,1,Missing required Trial Summary parameter,NA
+SDTM050,Note,CM,CMDOSE,1,Dose unit missing,19
+ADAM010,Error,ADAE,AEDECOD,5,Preferred term missing for adverse event,11

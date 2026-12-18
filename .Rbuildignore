@@ -1,0 +1,7 @@
+^openstudyapp\.Rproj$
+^\.Rproj\.user$
+^.*\.Rcheck$
+^.*\.tar\.gz$
+^\.github$
+^README\.md$
+^NEWS\.md$
